@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio Arrays 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-card">
+    <div class="Titulo">
+        <h2 class="exercise-title">
+            <input type="checkbox" checked disabled> Ejercicio Arrays 04: Impares y su suma
+        </h2>
+    </div>
+
+    <div class="instruction-box">
+        <p>Encuentra todos los números impares en el array, muéstralos y calcula su suma total.</p>
+    </div>
+
+    <div class="array-display-box">
+        <p>Array: <span id="array-ejemplo">[15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</span></p>
+    </div>
+
+    <div id="output-container" class="output-container">
+        <p class="click-instruction" id="click-instruction-text">Haz clic para filtrar.</p>
+    </div>
+
+    <button class="action-button" onclick="filtrarYSumarImpares()">
+        ¡Filtrar Impares!
+    </button>
+    </div>
+    
+    <script>
+    
+    function filtrarYSumarImpares() {
+    const miArray = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+    
+    let sumaDeImpares = 0;
+    
+    const outputContainer = document.getElementById('output-container');
+    const instructionText = document.getElementById('click-instruction-text');
+    let listaImparesHTML = ''; 
+
+    for (let i = 0; i < miArray.length; i++) {
+        const valor = miArray[i]; 
+        
+        if (valor % 2 === 1) { 
+            listaImparesHTML += `<p>Índice ${i}: ${valor} (IMPAR)</p>`;
+            sumaDeImpares += valor;
+        }
+    }
+    
+    const resultadoFinalHTML = `
+        ${listaImparesHTML}
+        
+        <p>Suma de impares: ${sumaDeImpares}</p>
+    `;
+    
+    outputContainer.innerHTML = resultadoFinalHTML;
+}
+
+    </script>
+
+</body>
+</html>
